@@ -16,7 +16,7 @@ Pas de clé d'API, pas de compte. Le projet est un fork de [heardlabs/claude-cod
 ## Installation (plugin)
 
 ```bash
-claude plugin marketplace add https://github.com/elkwaet/claude-siri.git
+claude plugin marketplace add elkwaet/claude-siri
 claude plugin install siri@claude-siri
 ```
 
