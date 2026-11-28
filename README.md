@@ -1,4 +1,4 @@
-# claude-siri
+# Plugin claude-siri, lecture vocale des réponses claude-code dans le terminal
 
 Claude Code lit ses réponses à voix haute, avec la voix du système. Le projet est pensé pour qui a du mal à lire les petits caractères du terminal.
 
