@@ -8,7 +8,7 @@ Le plugin `siri` apporte quatre choses :
 |---|---|
 | Hook `Stop` | Lit chaque réponse finale de Claude Code dès qu'elle arrive. |
 | `/say` | Dit un court résumé parlé : contexte, résultat, prochaine action et qui la fait. |
-| `/chut` | Coupe la voix tout de suite et vide la file d'attente. |
+| `/shut` | Coupe la voix tout de suite et vide la file d'attente. |
 | `/again` | Relit à voix haute la dernière réponse (celle de ce dossier de travail, sinon la dernière toutes sessions confondues). |
 
 Pas de clé d'API, pas de compte. Le projet est un fork de [heardlabs/claude-code-tts](https://github.com/heardlabs/claude-code-tts), sous licence MIT (voir [LICENSE](LICENSE)).
@@ -51,15 +51,15 @@ Le plugin ne choisit ni la voix ni le débit : il lit avec ceux du système. Rè
 
 ## Couper la voix
 
-- Dans Claude Code : `/chut`. La lecture en cours s'arrête, les textes en attente sont abandonnés, et la réponse à `/chut` n'est pas lue.
-- En dehors de Claude Code, par exemple depuis un raccourci clavier : le chemin du plugin contient son numéro de version, il change donc à chaque mise à jour. Le script `scripts/claude-siri-chut` retrouve tout seul la version installée. Copie-le une fois :
+- Dans Claude Code : `/shut`. La lecture en cours s'arrête, les textes en attente sont abandonnés, et la réponse à `/shut` n'est pas lue.
+- En dehors de Claude Code, par exemple depuis un raccourci clavier : le chemin du plugin contient son numéro de version, il change donc à chaque mise à jour. Le script `scripts/claude-siri-shut` retrouve tout seul la version installée. Copie-le une fois :
 
   ```bash
   mkdir -p ~/.local/bin
-  cp scripts/claude-siri-chut ~/.local/bin/ && chmod +x ~/.local/bin/claude-siri-chut
+  cp scripts/claude-siri-shut ~/.local/bin/ && chmod +x ~/.local/bin/claude-siri-shut
   ```
 
-  Puis, dans Raccourcis.app, crée un raccourci avec l'action « Exécuter un script shell » qui lance `bash "$HOME/.local/bin/claude-siri-chut"`, active « Utiliser comme service » et associe-lui une combinaison de touches dans Réglages Système > Clavier > Raccourcis clavier > Services (évite Option + Échap, déjà pris par « Énoncer la sélection »).
+  Puis, dans Raccourcis.app, crée un raccourci avec l'action « Exécuter un script shell » qui lance `bash "$HOME/.local/bin/claude-siri-shut"`, active « Utiliser comme service » et associe-lui une combinaison de touches dans Réglages Système > Clavier > Raccourcis clavier > Services (évite Option + Échap, déjà pris par « Énoncer la sélection »).
 
 ## Réglages
 
@@ -90,7 +90,7 @@ Le plugin ne choisit ni la voix ni le débit : il lit avec ceux du système. Rè
 
 ## Sans le plugin : install.sh
 
-`install.sh` installe le skill `/say` dans `~/.claude/skills/say`. Il ajoute aussi un hook `Stop` dans `~/.claude/settings.json`, et sauvegarde ce fichier avant de le modifier. Ce mode ne fournit pas `/chut`, et il ne faut pas l'utiliser en même temps que le plugin.
+`install.sh` installe le skill `/say` dans `~/.claude/skills/say`. Il ajoute aussi un hook `Stop` dans `~/.claude/settings.json`, et sauvegarde ce fichier avant de le modifier. Ce mode ne fournit pas `/shut`, et il ne faut pas l'utiliser en même temps que le plugin.
 
 ```bash
 bash install.sh               # installer ou mettre à jour
@@ -100,11 +100,11 @@ bash install.sh --uninstall   # retirer uniquement ce que le script a ajouté
 
 ## Tests
 
-- `bash tests/speak.test.sh` : 34 vérifications de `speak.sh`, de `chut.sh` et du hook, avec de fausses voix, donc sans aucun son. Elles couvrent la limite de longueur, le comptage des caractères accentués, le nettoyage du Markdown, la file d'attente, le verrou et `/chut`.
+- `bash tests/speak.test.sh` : 34 vérifications de `speak.sh`, de `shut.sh` et du hook, avec de fausses voix, donc sans aucun son. Elles couvrent la limite de longueur, le comptage des caractères accentués, le nettoyage du Markdown, la file d'attente, le verrou et `/shut`.
 - `bash tests/install.test.sh` : 23 vérifications d'`install.sh`.
 - `node tests/eval/run.mjs` : la qualité des résumés de `/say`. Ce test lance de vraies sessions Claude Code et a besoin de la commande `claude`.
 
-Avant chaque contribution, lance aussi `shellcheck install.sh tests/*.sh plugins/siri/skills/*/*.sh plugins/siri/hooks/*.sh scripts/claude-siri-chut`.
+Avant chaque contribution, lance aussi `shellcheck install.sh tests/*.sh plugins/siri/skills/*/*.sh plugins/siri/hooks/*.sh scripts/claude-siri-shut`.
 
 ## Origine et licence
 

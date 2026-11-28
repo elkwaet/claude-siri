@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Stop the voice now: cut the text being read and drop every text still waiting its turn.
-#   chut.sh                      stop (usable from a keyboard shortcut or a terminal)
-#   chut.sh --skip-next-reply    also stay quiet for the next reply read by the Stop hook,
-#                                so the answer to /chut is not read aloud (used by /chut)
+#   shut.sh                      stop (usable from a keyboard shortcut or a terminal)
+#   shut.sh --skip-next-reply    also stay quiet for the next reply read by the Stop hook,
+#                                so the answer to /shut is not read aloud (used by /shut)
 # Works with speak.sh from the say skill: same lock and generation files, in $TMPDIR.
 set -u
 
@@ -16,7 +16,7 @@ for arg in "$@"; do
   case "$arg" in
     --skip-next-reply) skip=1 ;;
     -h|--help) sed -n '2,6p' "${BASH_SOURCE[0]:-$0}"; exit 0 ;;
-    *) echo "chut.sh: unknown option $arg" >&2; exit 64 ;;
+    *) echo "shut.sh: unknown option $arg" >&2; exit 64 ;;
   esac
 done
 
@@ -35,4 +35,4 @@ if [ -n "$owner" ] && kill -0 "$owner" 2>/dev/null; then
   done
 fi
 
-if [ "$stopped" = 1 ]; then echo "chut: voix coupée."; else echo "chut: rien en cours de lecture."; fi
+if [ "$stopped" = 1 ]; then echo "shut: voix coupée."; else echo "shut: rien en cours de lecture."; fi

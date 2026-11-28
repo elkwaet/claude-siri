@@ -166,39 +166,39 @@ waitlog "$work/log.espeak-ng" 1; got="$(spoken "$work/log.espeak-ng")"
 want="Voici le correctif : Bloc de code. Tableau. Voir la doc ou lien. Les sessions_v1 restent. un point. une citation"
 [ "$got" = "$want" ] && ok "reads markdown for the ear" || bad "reads markdown for the ear" "got:  $got"$'\n'"       want: $want"
 
-# 17. chut.sh: cuts the reading in progress and drops the queue
-chut="$here/../plugins/siri/skills/chut/chut.sh"
+# 17. shut.sh: cuts the reading in progress and drops the queue
+shut="$here/../plugins/siri/skills/shut/shut.sh"
 cat > "$work/b7-espeak" <<F
 #!/bin/sh
-t="\$(cat)"; echo "start \$t" >> "$work/log.chut"; sleep 5; echo "end \$t" >> "$work/log.chut"
+t="\$(cat)"; echo "start \$t" >> "$work/log.shut"; sleep 5; echo "end \$t" >> "$work/log.shut"
 F
-mkdir -p "$work/b7"; mv "$work/b7-espeak" "$work/b7/espeak-ng"; chmod +x "$work/b7/espeak-ng"; rm -f "$work/log.chut"
+mkdir -p "$work/b7"; mv "$work/b7-espeak" "$work/b7/espeak-ng"; chmod +x "$work/b7/espeak-ng"; rm -f "$work/log.shut"
 run "$work/b7" "first" >/dev/null
-waitlog "$work/log.chut" 1
+waitlog "$work/log.shut" 1
 run "$work/b7" "second" >/dev/null; run "$work/b7" "third" >/dev/null
 sleep 0.5
-out="$(env -i HOME="$HOME" TMPDIR="$work/tmp" PATH="$sys" bash "$chut")"
-[ "$out" = "chut: voix coupée." ] && ok "chut stops the voice in progress" || bad "chut stops the voice in progress" "$out"
-waitlog_gone "$work/tmp/claude-say.lockfile" && ok "chut releases the lock" || bad "chut releases the lock"
+out="$(env -i HOME="$HOME" TMPDIR="$work/tmp" PATH="$sys" bash "$shut")"
+[ "$out" = "shut: voix coupée." ] && ok "shut stops the voice in progress" || bad "shut stops the voice in progress" "$out"
+waitlog_gone "$work/tmp/claude-say.lockfile" && ok "shut releases the lock" || bad "shut releases the lock"
 sleep 1
-[ "$(cat "$work/log.chut")" = "start first" ] && ok "chut drops the texts still in the queue" || bad "chut drops the texts still in the queue" "$(cat "$work/log.chut")"
+[ "$(cat "$work/log.shut")" = "start first" ] && ok "shut drops the texts still in the queue" || bad "shut drops the texts still in the queue" "$(cat "$work/log.shut")"
 rm -f "$work/log.espeak-ng"
-run "$work/b1" "after chut" >/dev/null
-waitlog "$work/log.espeak-ng" 1 && ok "speaks again after chut" || bad "speaks again after chut"
-out="$(env -i HOME="$HOME" TMPDIR="$work/tmp" PATH="$sys" bash "$chut")"
-[ "$out" = "chut: rien en cours de lecture." ] && ok "chut with nothing playing says so" || bad "chut with nothing playing says so" "$out"
+run "$work/b1" "after shut" >/dev/null
+waitlog "$work/log.espeak-ng" 1 && ok "speaks again after shut" || bad "speaks again after shut"
+out="$(env -i HOME="$HOME" TMPDIR="$work/tmp" PATH="$sys" bash "$shut")"
+[ "$out" = "shut: rien en cours de lecture." ] && ok "shut with nothing playing says so" || bad "shut with nothing playing says so" "$out"
 
-# 18. the Stop hook reads the reply, and stays quiet once after /chut
+# 18. the Stop hook reads the reply, and stays quiet once after /shut
 hook="$here/../plugins/siri/hooks/read-aloud.sh"
 jqdir="$(dirname "$(command -v jq)")"
 runhook() { env -i HOME="$HOME" TMPDIR="$work/tmp" PATH="$work/b1:$jqdir:$sys" bash "$hook"; }
 rm -f "$work/log.espeak-ng"
 echo '{"hook_event_name":"Stop","last_assistant_message":"Tout est vert."}' | runhook
 waitlog "$work/log.espeak-ng" 1 && [ "$(spoken "$work/log.espeak-ng")" = "Tout est vert." ] && ok "Stop hook reads last_assistant_message" || bad "Stop hook reads last_assistant_message" "$(cat "$work/log.espeak-ng" 2>/dev/null)"
-env -i HOME="$HOME" TMPDIR="$work/tmp" PATH="$sys" bash "$chut" --skip-next-reply >/dev/null
+env -i HOME="$HOME" TMPDIR="$work/tmp" PATH="$sys" bash "$shut" --skip-next-reply >/dev/null
 rm -f "$work/log.espeak-ng"
 echo '{"last_assistant_message":"Voix coupée."}' | runhook; sleep 0.5
-[ ! -f "$work/log.espeak-ng" ] && ok "the reply to /chut is not read" || bad "the reply to /chut is not read" "$(cat "$work/log.espeak-ng")"
+[ ! -f "$work/log.espeak-ng" ] && ok "the reply to /shut is not read" || bad "the reply to /shut is not read" "$(cat "$work/log.espeak-ng")"
 echo '{"last_assistant_message":"Suivante."}' | runhook
 waitlog "$work/log.espeak-ng" 1 && ok "the next reply is read again" || bad "the next reply is read again"
 

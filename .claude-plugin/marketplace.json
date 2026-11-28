@@ -10,7 +10,7 @@
     {
       "name": "siri",
       "source": "./plugins/siri",
-      "description": "Lit chaque réponse de Claude Code à voix haute (hook Stop), /say pour un résumé parlé, /chut pour couper la voix.",
+      "description": "Lit chaque réponse de Claude Code à voix haute (hook Stop), /say pour un résumé parlé, /shut pour couper la voix.",
       "homepage": "https://github.com/elkwaet/claude-siri",
       "category": "productivity"
     }

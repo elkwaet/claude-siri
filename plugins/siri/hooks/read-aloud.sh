@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Stop hook: read Claude Code's final reply aloud with speak.sh.
 # Gets the hook input (JSON) on stdin and reads its last_assistant_message field.
-# Stays quiet once after /chut (chut.sh --skip-next-reply), so the answer to /chut is not read.
+# Stays quiet once after /shut (shut.sh --skip-next-reply), so the answer to /shut is not read.
 set -u
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mute="${TMPDIR:-/tmp}/claude-say.skip-next-reply"
 
 if [ -e "$mute" ]; then
-  # Only a fresh marker counts: an old one (a /chut whose reply never reached this hook)
+  # Only a fresh marker counts: an old one (a /shut whose reply never reached this hook)
   # must not silence an unrelated reply later on.
   fresh="$(find "$mute" -maxdepth 0 -mmin -2 2>/dev/null)"
   rm -f "$mute"

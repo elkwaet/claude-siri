@@ -8,7 +8,7 @@
 #   SAY_RATE       words per minute (default: the system rate)
 #   SAY_MAX_CHARS  longest text read, in characters (default 10000, 0 = no limit).
 #                  A longer text is cut at the end of a sentence.
-# Stop the voice and empty the queue with ../chut/chut.sh.
+# Stop the voice and empty the queue with ../shut/shut.sh.
 set -u
 
 if [ $# -gt 0 ]; then text="$*"; else text="$(cat)"; fi
@@ -95,7 +95,7 @@ fi
 # where several callers can all "succeed" at once. The lock holds the speaker's PID: a lock whose
 # PID is gone is stale, however long the reading. An empty lock older than a minute is stale too
 # (a crash between creating and writing it, or a lock left by an older version).
-# chut.sh rewrites the generation file: every call queued before that gives up its turn.
+# shut.sh rewrites the generation file: every call queued before that gives up its turn.
 dir="${TMPDIR:-/tmp}"
 lock="$dir/claude-say.lockfile"
 gen_file="$dir/claude-say.gen"

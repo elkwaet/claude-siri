@@ -5,6 +5,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le 
 ## [Non publié]
 
 ### Modifié
+- Commande `/chut` renommée `/shut` (`/siri:shut`) : le script devient `shut.sh` et `scripts/claude-siri-chut` devient `scripts/claude-siri-shut`. Le message affiché commence maintenant par « shut: ». Si tu utilises le script avec un raccourci clavier, recopie-le sous son nouveau nom (section du README).
 - README : section « Avant de commencer (macOS) » avec deux captures d'écran, pour régler la voix système et le débit dans Contenu énoncé.
 
 ## [2.1.0] - 2026-11-28

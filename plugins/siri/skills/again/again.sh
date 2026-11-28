@@ -2,7 +2,7 @@
 # Relire à voix haute la dernière réponse lue par le hook Stop (read-aloud.sh l'a gardée dans $TMPDIR).
 #   again.sh    coupe la voix en cours, puis relit la dernière réponse de ce dossier de travail
 # Sans copie pour ce dossier, relit la dernière réponse toutes sessions confondues.
-# Comme /chut, laisse muette la réponse à /again, pour qu'elle ne remplace pas le texte gardé.
+# Comme /shut, laisse muette la réponse à /again, pour qu'elle ne remplace pas le texte gardé.
 set -u
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dir="${TMPDIR:-/tmp}"
@@ -15,6 +15,6 @@ if [ ! -s "$file" ]; then
   exit 0
 fi
 
-bash "$here/../chut/chut.sh" --skip-next-reply >/dev/null
+bash "$here/../shut/shut.sh" --skip-next-reply >/dev/null
 nohup bash "$here/../say/speak.sh" < "$file" >/dev/null 2>&1 &
 echo "again: relecture lancée."
