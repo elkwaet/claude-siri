@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Coupe la voix de claude-siri, quelle que soit la version du plugin installée.
+# À copier dans ~/.local/bin (voir le README), puis à lancer depuis un raccourci clavier :
+#   bash "$HOME/.local/bin/claude-siri-chut"
+set -u
+base="$HOME/.claude/plugins/cache/claude-siri/siri"
+latest="$(printf '%s\n' "$base"/*/skills/chut/chut.sh | sort -V | tail -n 1)"
+if [ ! -f "$latest" ]; then
+  echo "claude-siri-chut: plugin siri introuvable sous $base" >&2
+  exit 1
+fi
+exec bash "$latest" "$@"

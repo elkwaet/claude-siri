@@ -1,0 +1,10 @@
+{
+  "name": "siri",
+  "version": "2.1.0",
+  "description": "Lecture à voix haute des réponses de Claude Code avec la voix du système (hook Stop, jusqu'à 10 000 caractères), /say pour un résumé parlé, /chut pour couper la voix et vider la file d'attente. Fork de heardlabs/claude-code-tts (MIT).",
+  "author": { "name": "elkwaet" },
+  "homepage": "https://github.com/elkwaet/claude-siri",
+  "repository": "https://github.com/elkwaet/claude-siri",
+  "license": "MIT",
+  "keywords": ["text-to-speech", "tts", "voice", "accessibility", "claude code", "skill"]
+}

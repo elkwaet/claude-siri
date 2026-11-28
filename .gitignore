@@ -1,0 +1,10 @@
+tests/eval/last-run.json
+
+# graphify : cache local, non versionné
+graphify-out/cache/
+temp_/
+tempr_/
+.DS_Store
+.env
+.env*
+

@@ -1,0 +1,16 @@
+{
+  "description": "Lecture à voix haute de chaque réponse finale de Claude Code",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/read-aloud.sh\"",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "claude-siri",
+  "owner": {
+    "name": "elkwaet"
+  },
+  "metadata": {
+    "description": "Lecture à voix haute des réponses de Claude Code avec la voix du système."
+  },
+  "plugins": [
+    {
+      "name": "siri",
+      "source": "./plugins/siri",
+      "description": "Lit chaque réponse de Claude Code à voix haute (hook Stop), /say pour un résumé parlé, /chut pour couper la voix.",
+      "homepage": "https://github.com/elkwaet/claude-siri",
+      "category": "productivity"
+    }
+  ]
+}
